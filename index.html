@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finora AI | Personal Expense Forecasting</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     ANIMATED BACKGROUND
+========================================================= -->
+
+<div class="background-orb orb-one"></div>
+<div class="background-orb orb-two"></div>
+<div class="background-orb orb-three"></div>
+
+
+<!-- =========================================================
+     LOGIN PAGE
+========================================================= -->
+
+<section id="loginPage" class="login-page">
+
+    <div class="login-decoration decoration-one"></div>
+    <div class="login-decoration decoration-two"></div>
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            <span>₹</span>
+        </div>
+
+        <div class="login-title">
+            <h1>Finora<span>AI</span></h1>
+
+            <p>
+                Personal Expense Forecasting
+            </p>
+        </div>
+
+
+        <div class="ai-badge">
+            ✨ SMART FINANCE PLATFORM
+        </div>
+
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <div class="input-wrapper">
+                    <span>✉</span>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="input-wrapper">
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="login-btn">
+
+                <span>Enter Dashboard</span>
+
+                <span class="arrow">→</span>
+
+            </button>
+
+        </form>
+
+
+        <div class="login-features">
+
+            <div>
+                <span>📊</span>
+                Smart Analytics
+            </div>
+
+            <div>
+                <span>🔮</span>
+                Expense Forecast
+            </div>
+
+            <div>
+                <span>₹</span>
+                INR Support
+            </div>
+
+        </div>
+
+
+        <p class="demo-note">
+            Demo login: use any valid email and password
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<section id="dashboardPage" class="dashboard hidden">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                ₹
+            </div>
+
+            <div>
+                <h2>Finora<span>AI</span></h2>
+                <small>Smart Finance</small>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-label">
+            MAIN MENU
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-item active"
+                data-section="overview"
+            >
+                <span class="nav-icon">⌂</span>
+                <span>Overview</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-section="expenses"
+            >
+                <span class="nav-icon">↗</span>
+                <span>Transactions</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-section="forecast"
+            >
+                <span class="nav-icon">◈</span>
+                <span>AI Forecast</span>
+
+                <span class="new-badge">
+                    AI
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-section="planning"
+            >
+                <span class="nav-icon">◎</span>
+                <span>Savings Plan</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="pro-card">
+
+                <div class="pro-icon">
+                    ✨
+                </div>
+
+                <strong>
+                    Smart Money
+                </strong>
+
+                <p>
+                    Make every rupee count.
+                </p>
+
+            </div>
+
+
+            <button id="logoutBtn" class="logout-btn">
+                <span>↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="mobile-menu">
+                    ☰
+                </div>
+
+                <p class="top-label">
+                    PERSONAL FINANCE
+                </p>
+
+                <h1 id="pageTitle">
+                    Financial Overview
+                </h1>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button class="notification">
+                    ♢
+                    <span></span>
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        U
+                    </div>
+
+                    <div>
+                        <strong id="userName">
+                            User
+                        </strong>
+
+                        <small>
+                            Personal Account
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             OVERVIEW
+        ================================================== -->
+
+        <section
+            id="overview"
+            class="content-section active-section"
+        >
+
+
+            <!-- HERO -->
+
+            <div class="hero-card">
+
+                <div class="hero-content">
+
+                    <div class="hero-pill">
+                        <span></span>
+                        AI-POWERED FINANCE
+                    </div>
+
+                    <h2>
+                        Know where your
+                        <span>money is going.</span>
+                    </h2>
+
+                    <p>
+                        Import your bank statement and discover
+                        your spending patterns, future expenses,
+                        and smarter savings opportunities.
+                    </p>
+
+
+                    <label class="upload-button">
+
+                        <span class="upload-icon">
+                            ↑
+                        </span>
+
+                        <span>
+                            Import Bank Statement
+                        </span>
+
+                        <input
+                            type="file"
+                            id="csvFile"
+                            accept=".csv"
+                        >
+
+                    </label>
+
+                    <div class="supported">
+                        CSV • Bank Statement • ₹ INR
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="floating-card floating-one">
+
+                        <span>FOOD</span>
+
+                        <strong>
+                            ₹4,850
+                        </strong>
+
+                        <small>
+                            ↗ 8.2%
+                        </small>
+
+                    </div>
+
+
+                    <div class="hero-circle">
+
+                        <div class="circle-inner">
+
+                            <span>
+                                NEXT MONTH
+                            </span>
+
+                            <strong id="heroForecast">
+                                ₹0
+                            </strong>
+
+                            <small>
+                                Predicted
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card floating-two">
+
+                        <span>SAVINGS</span>
+
+                        <strong>
+                            +20%
+                        </strong>
+
+                        <small>
+                            Goal
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card purple">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ₹
+                        </div>
+
+                        <span class="trend neutral">
+                            ● LIVE
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Total Expenses
+                    </p>
+
+                    <h2 id="totalExpense">
+                        ₹0
+                    </h2>
+
+                    <div class="stat-line">
+                        <span style="width:65%"></span>
+                    </div>
+
+                    <small id="expenseChange">
+                        Awaiting statement
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card cyan">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ◷
+                        </div>
+
+                        <span class="trend">
+                            AVG
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Monthly Average
+                    </p>
+
+                    <h2 id="averageExpense">
+                        ₹0
+                    </h2>
+
+                    <div class="stat-line">
+                        <span style="width:48%"></span>
+                    </div>
+
+                    <small>
+                        Based on imported data
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ◈
+                        </div>
+
+                        <span class="trend">
+                            AI
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Next Month
+                    </p>
+
+                    <h2 id="nextMonth">
+                        ₹0
+                    </h2>
+
+                    <div class="stat-line">
+                        <span style="width:78%"></span>
+                    </div>
+
+                    <small id="forecastMessage">
+                        Forecast unavailable
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            %
+                        </div>
+
+                        <span class="trend">
+                            GOAL
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Estimated Savings
+                    </p>
+
+                    <h2 id="savings">
+                        ₹0
+                    </h2>
+
+                    <div class="stat-line">
+                        <span style="width:55%"></span>
+                    </div>
+
+                    <small>
+                        Suggested savings
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHART SECTION -->
+
+            <div class="dashboard-grid">
+
+
+                <div class="panel chart-panel large-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="section-tag">
+                                ANALYTICS
+                            </div>
+
+                            <h3>
+                                Spending Activity
+                            </h3>
+
+                            <p>
+                                Monthly expense movement
+                            </p>
+
+                        </div>
+
+                        <div class="chart-legend">
+                            <span></span>
+                            Expenses
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="section-tag">
+                                BREAKDOWN
+                            </div>
+
+                            <h3>
+                                Spending Mix
+                            </h3>
+
+                            <p>
+                                Category distribution
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="donut-wrapper">
+
+                        <canvas id="categoryChart"></canvas>
+
+                        <div class="donut-center">
+
+                            <span>
+                                TOTAL
+                            </span>
+
+                            <strong id="donutTotal">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOWER SECTION -->
+
+            <div class="dashboard-grid bottom-grid">
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="section-tag">
+                                INTELLIGENCE
+                            </div>
+
+                            <h3>
+                                Smart Insights
+                            </h3>
+
+                        </div>
+
+                        <span class="ai-label">
+                            ✦ AI
+                        </span>
+
+                    </div>
+
+
+                    <div id="insights">
+
+                        <div class="empty-state">
+                            <div>
+                                ✨
+                            </div>
+
+                            <p>
+                                Import your statement to unlock
+                                personalized insights.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="section-tag warning">
+                                ATTENTION
+                            </div>
+
+                            <h3>
+                                Spending Alerts
+                            </h3>
+
+                        </div>
+
+                        <span class="alert-dot">
+                            !
+                        </span>
+
+                    </div>
+
+
+                    <div id="alerts">
+
+                        <div class="empty-state">
+                            <div>
+                                ✓
+                            </div>
+
+                            <p>
+                                No spending alerts yet.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TRANSACTIONS
+        ================================================== -->
+
+        <section
+            id="expenses"
+            class="content-section"
+        >
+
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="section-tag">
+                        TRANSACTIONS
+                    </div>
+
+                    <h2>
+                        Your Expense History
+                    </h2>
+
+                    <p>
+                        Review every transaction imported
+                        from your bank statement.
+                    </p>
+
+                </div>
+
+
+                <label class="mini-upload">
+
+                    ↑ Import CSV
+
+                    <input
+                        type="file"
+                        id="csvFile2"
+                        accept=".csv"
+                    >
+
+                </label>
+
+            </div>
+
+
+            <div class="transaction-panel">
+
+                <div class="table-top">
+
+                    <div>
+                        <strong>
+                            Recent Transactions
+                        </strong>
+
+                        <span id="transactionCount">
+                            0 transactions
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    DATE
+                                </th>
+
+                                <th>
+                                    DESCRIPTION
+                                </th>
+
+                                <th>
+                                    CATEGORY
+                                </th>
+
+                                <th>
+                                    AMOUNT
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="expenseTable">
+
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="empty-table"
+                                >
+                                    Import a CSV statement
+                                    to see transactions.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FORECAST
+        ================================================== -->
+
+        <section
+            id="forecast"
+            class="content-section"
+        >
+
+            <div class="forecast-header">
+
+                <div>
+
+                    <div class="section-tag">
+                        PREDICTIVE ANALYTICS
+                    </div>
+
+                    <h2>
+                        AI Expense Forecast
+                    </h2>
+
+                    <p>
+                        Estimate your upcoming monthly spending
+                        from historical expense patterns.
+                    </p>
+
+                </div>
+
+                <div class="ai-orb">
+                    ✦
+                </div>
+
+            </div>
+
+
+            <div class="prediction-card">
+
+                <div class="prediction-left">
+
+                    <span>
+                        PREDICTED NEXT MONTH SPENDING
+                    </span>
+
+                    <h1 id="forecastBig">
+                        ₹0
+                    </h1>
+
+                    <p id="forecastPeriod">
+                        Import your statement to generate a forecast.
+                    </p>
+
+                </div>
+
+
+                <div class="prediction-graph">
+
+                    <div class="mini-bar bar-one"></div>
+                    <div class="mini-bar bar-two"></div>
+                    <div class="mini-bar bar-three"></div>
+                    <div class="mini-bar bar-four"></div>
+                    <div class="mini-bar bar-five"></div>
+                    <div class="mini-bar bar-six"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="forecast-cards">
+
+
+                <div class="forecast-box">
+
+                    <span>
+                        MONTHLY AVERAGE
+                    </span>
+
+                    <strong id="forecastAverage">
+                        ₹0
+                    </strong>
+
+                    <small>
+                        Historical average
+                    </small>
+
+                </div>
+
+
+                <div class="forecast-box">
+
+                    <span>
+                        SPENDING TREND
+                    </span>
+
+                    <strong id="forecastTrend">
+                        —
+                    </strong>
+
+                    <small>
+                        Current direction
+                    </small>
+
+                </div>
+
+
+                <div class="forecast-box">
+
+                    <span>
+                        EXPECTED CHANGE
+                    </span>
+
+                    <strong id="forecastChange">
+                        0%
+                    </strong>
+
+                    <small>
+                        Compared with latest month
+                    </small>
+
+                </div>
+
+
+                <div class="forecast-box highlight">
+
+                    <span>
+                        RECOMMENDED BUDGET
+                    </span>
+
+                    <strong id="recommendedBudget">
+                        ₹0
+                    </strong>
+
+                    <small>
+                        Suggested safety buffer
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="how-card">
+
+                <div class="how-icon">
+                    ✨
+                </div>
+
+                <div>
+
+                    <h3>
+                        How Finora predicts your expenses
+                    </h3>
+
+                    <p>
+                        Your imported transactions are grouped
+                        by month. Historical averages and recent
+                        spending trends are combined to estimate
+                        the following month's expenses.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SAVINGS PLAN
+        ================================================== -->
+
+        <section
+            id="planning"
+            class="content-section"
+        >
+
+            <div class="page-intro">
+
+                <div>
+
+                    <div class="section-tag">
+                        SMART SAVINGS
+                    </div>
+
+                    <h2>
+                        Build Your Savings Plan
+                    </h2>
+
+                    <p>
+                        Turn your expense forecast into
+                        a practical monthly money plan.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="saving-layout">
+
+
+                <div class="saving-main">
+
+                    <div class="saving-ring">
+
+                        <div>
+
+                            <strong id="savingPercent">
+                                20%
+                            </strong>
+
+                            <span>
+                                SAVINGS
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="saving-info">
+
+                        <span class="section-tag">
+                            RECOMMENDED
+                        </span>
+
+                        <h2>
+                            Your Smart Savings Goal
+                        </h2>
+
+                        <p>
+                            Based on your predicted spending,
+                            setting aside around 20% can create
+                            a healthier financial buffer.
+                        </p>
+
+
+                        <div class="saving-values">
+
+                            <div>
+
+                                <span>
+                                    Predicted Expenses
+                                </span>
+
+                                <strong id="savingExpense">
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Suggested Savings
+                                </span>
+
+                                <strong id="savingAmount">
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Monthly Budget
+                                </span>
+
+                                <strong id="savingBudget">
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="money-tips">
+
+                    <div class="section-tag">
+                        MONEY TIPS
+                    </div>
+
+                    <h3>
+                        Small changes.
+                        <span>Big impact.</span>
+                    </h3>
+
+
+                    <div class="tip">
+
+                        <div>
+                            🍱
+                        </div>
+
+                        <p>
+                            Review your highest spending
+                            category every month.
+                        </p>
+
+                    </div>
+
+
+                    <div class="tip">
+
+                        <div>
+                            🛒
+                        </div>
+
+                        <p>
+                            Set a category budget before
+                            making large purchases.
+                        </p>
+
+                    </div>
+
+
+                    <div class="tip">
+
+                        <div>
+                            🎯
+                        </div>
+
+                        <p>
+                            Treat your savings target like
+                            a monthly expense.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
